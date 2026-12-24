@@ -21,6 +21,8 @@ const L1 = V.distanceTo(A), L2 = E.distanceTo(V);
 const ZIEL = E.clone().addScaledVector(dR, 1.75);
 const STATION = [0.02, 0.45 * L1, L1 + 0.35, L1 + 0.58 * L2, L1 + L2];  // distance along the route
 
+const luft = () => new Promise((r) => setTimeout(r));      // lets the page answer taps between build steps
+
 export async function starten({ canvas, anker, reise, marken, onBereit }) {
   await document.fonts.load('700 80px "Space Grotesk"').catch(() => {});
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -37,6 +39,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
   pmrem.dispose();
   const camera = new PerspectiveCamera(27, 1, 2, 240);
 
+  await luft();
   const sonne = new DirectionalLight('#ffe3bd', 2.9);
   sonne.position.set(-9, 17, 7);
   sonne.castShadow = true;
@@ -94,6 +97,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     const mesh = new Mesh(new PlaneGeometry(b, h), m); mesh.position.set(x, y, z); mesh.rotation.y = ry; gruppe.add(mesh); return mesh;
   };
 
+  await luft();
   // ---- floor plate
   const rechteck = (b, t, r) => { const s = new Shape(), w = b / 2, d = t / 2;
     s.moveTo(-w + r, -d); s.lineTo(w - r, -d); s.quadraticCurveTo(w, -d, w, -d + r); s.lineTo(w, d - r); s.quadraticCurveTo(w, d, w - r, d);
@@ -106,6 +110,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
   const platte = new Mesh(platteGeo, [mat('#1f443f', { map: fliesen, roughness: 0.9 }), mat('#17332f')]);
   platte.position.set(0, -0.57, PZ); platte.receiveShadow = true; welt.add(platte);
 
+  await luft();
   // ---- the check mark carpet, coloured along the route
   const umriss = new Shape([[0, 28], [18, 28], [38, 77], [77, 0], [96, 0], [46, 100], [30, 100]].map(([x, y]) => new Vector2(px(x), -pz(y))));
   const teppichGeo = new ExtrudeGeometry(umriss, { depth: 0.05, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 });
@@ -131,6 +136,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
   };
   const teppich = new Mesh(teppichGeo, teppichMat); teppich.position.y = 0.0; teppich.receiveShadow = true; welt.add(teppich);
 
+  await luft();
   // ---- data layers on the floor: utilisation tiles and a slow radar sweep
   const NX = 16, NZ = 15, kZ = (x, z, a, b, r) => Math.exp(-((x - a) ** 2 + (z - b) ** 2) / r);
   const nutzung = (x, z) => Math.min(1, kZ(x, z, 5, 4.6, 7) + kZ(x, z, -1, -6.8, 6) * 0.85 + kZ(x, z, -3.8, 1.2, 3) * 0.5 + kZ(x, z, 7.6, 3.4, 3) * 0.7);
@@ -142,6 +148,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     g.fillStyle = k; g.beginPath(); g.arc(m, m, m - 3, 0, 7); g.fill(); g.strokeStyle = 'rgba(238,241,230,.34)'; g.lineWidth = 1.5; for (const q of [0.33, 0.66, 0.985]) { g.beginPath(); g.arc(m, m, (m - 2) * q, 0, 7); g.stroke(); } });
   const radar = new Mesh(new CircleGeometry(7.9, 72), lageMat(radarTex)); radar.rotation.x = -Math.PI / 2; radar.position.set(0, 0.012, PZ); welt.add(radar);
 
+  await luft();
   // ---- walls (cut away towards the viewer)
   const hinten = PZ - PT / 2 + 0.35, links = -PB / 2 + 0.35;
   modell(0, hinten, 0, 0.15, (a) => {
@@ -152,6 +159,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
   });
   bild(seite, tafel(5.4, 0.9, (g, b, h) => { haken(g, 74, 30, 1.55, LIME); g.fillStyle = HELL; g.font = '700 142px "Space Grotesk",sans-serif'; g.textBaseline = 'alphabetic'; g.letterSpacing = '-5px'; g.fillText('StudioVorsprung', 262, 180); }), 5.4, 0.9, -1.75, 0.8, 0.115, 0, 0.25);
 
+  await luft();
   // ---- start: an oversized phone, because the visit begins with a search
   const telefon = modell(A.x - dL.x * 0.45, A.z - dL.z * 0.45, Math.atan2(dL.x, dL.z), 0.55, (a) => {
     a(kasten(1.72, 3.1, 0.2, 0.1), M.dunkel, 0, 1.58, 0); a(kasten(1.78, 3.16, 0.12, 0.06), M.metall, 0, 1.58, -0.02);
@@ -164,6 +172,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     g.fillStyle = LIME; rund(g, 34, 592, b - 68, 96, 28); haken(g, b / 2 - 24, 616, 0.5, NACHT);
   }), 1.56, 2.94, 0, 1.58, 0.103, 0, 0.42);
 
+  await luft();
   // ---- reception
   const T1 = A.clone().addScaledVector(dL, STATION[1]);
   const theke = { x: T1.x - dL.z * 2.55, z: T1.z + dL.x * 2.55 };
@@ -175,6 +184,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     a(rohr(0.1, 0.02), M.metall, 0.34, 0.8, 1.14); a(rohr(0.07, 0.13, 18, 0.09), M.hell, -0.55, 0.86, 1.05); a(new SphereGeometry(0.15, 14, 12), M.blatt, -0.55, 1.03, 1.05);
   });
 
+  await luft();
   // ---- training floor
   const matte = (x, z, b, t, warten) => modell(x, z, 0, warten, (a) => a(kasten(b, 0.05, t, 0.02), M.gummi, 0, 0.03, 0));
   matte(5.6, 4.35, 5.4, 4.6, 0.5); matte(-0.9, -7.15, 7.2, 2.4, 0.5);
@@ -187,6 +197,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     for (const s of [-1, 1]) { scheibe(a, s * 0.93, 1.07, 0.62, 0.33, 0.08); scheibe(a, s * 1.02, 1.07, 0.62, 0.27, 0.06, M.mittel); }
     a(kasten(0.34, 0.1, 1.25, 0.04), M.dunkel, 0, 0.42, 0.95); a(kasten(0.08, 0.36, 0.08, 0.01), M.metall, 0, 0.22, 0.5); a(kasten(0.08, 0.36, 0.08, 0.01), M.metall, 0, 0.22, 1.4); a(kasten(0.42, 0.05, 0.08, 0.01), M.metall, 0, 0.07, 1.4);
   });
+  await luft();
   modell(8.05, 3.6, -Math.PI / 2, 1.0, (a) => {              // dumbbell rack
     for (const x of [-1.45, 1.45]) { a(kasten(0.09, 1.0, 0.5, 0.02), M.hell, x, 0.52, 0); }
     [0.38, 0.8].forEach((y, r) => { a(kasten(2.9, 0.05, 0.42, 0.01), M.mittel, 0, y, 0, 0.18);
@@ -198,6 +209,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     for (const s of [-1, 1]) { a(kasten(0.06, 0.95, 0.09, 0.02), M.metall, s * 0.32, 0.66, -0.66, -0.12); a(kasten(0.05, 0.05, 0.7, 0.02), M.dunkel, s * 0.32, 0.86, -0.34); }
     a(kasten(0.72, 0.42, 0.07, 0.03), M.dunkel, 0, 1.22, -0.72, -0.25); a(kasten(0.5, 0.2, 0.02, 0.005), M.mittel, 0, 1.235, -0.675, -0.25);
   }));
+  await luft();
   [[2.55, 6.05, 0.2], [2.95, 6.3, 0.17], [3.3, 6.1, 0.14]].forEach(([x, z, r], i) => modell(x, z, 0.5 * i, 1.15 + i * 0.07, (a) => {   // kettlebells
     a(new SphereGeometry(r, 22, 16), i === 1 ? M.mittel : M.dunkel, 0, r * 0.95, 0); a(new TorusGeometry(r * 0.58, r * 0.16, 10, 24), M.metall, 0, r * 1.85, 0);
   }));
@@ -206,6 +218,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     for (let i = 0; i < 6; i++) { a(kasten(0.52, 1.32, 0.56, 0.025), i % 2 ? M.hell : M.mittel, -1.4 + i * 0.55, 0.68, 0); a(kasten(0.05, 0.14, 0.03, 0.01), M.dunkel, -1.24 + i * 0.55, 0.76, 0.29); }
   });
   modell(-5.75, 5.5, Math.PI / 2, 0.95, (a) => { a(kasten(2.1, 0.09, 0.42, 0.03), M.hell, 0, 0.4, 0); for (const x of [-0.8, 0.8]) a(kasten(0.07, 0.36, 0.36, 0.01), M.dunkel, x, 0.2, 0); });
+  await luft();
   const pflanze = (x, z, g, warten) => modell(x, z, x, warten, (a) => {
     a(rohr(0.24 * g, 0.42 * g, 24, 0.31 * g), M.hell, 0, 0.21 * g, 0);
     for (let i = 0; i < 9; i++) { const w = i * 2.4, n = 0.35 + (i % 3) * 0.2; const b = new SphereGeometry(0.26 * g, 10, 8); b.scale(0.36, 1.75, 0.13); b.translate(0, 0.42 * g, 0); b.rotateX(n); b.rotateY(w); a(b, M.blatt, 0, 0.42 * g, 0); }
@@ -216,6 +229,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     a(kasten(0.46, 0.42, 0.16, 0.08), M.mittel, -0.6, 0.64, -0.2, -0.25); a(rohr(0.42, 0.05, 36), M.dunkel, 0, 0.4, 1.2); a(rohr(0.04, 0.38), M.metall, 0, 0.2, 1.2);
   });
 
+  await luft();
   // ---- goodbye: a table and a calendar with the next date
   const T3 = V.clone().addScaledVector(dR, 0.58 * L2);
   modell(T3.x + 2.35, T3.z + 1.45, 0.3, 1.0, (a) => {
@@ -228,11 +242,13 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
   });
   bild(kalender, tafel(1.86, 1.34, (g, b, h) => { for (let r = 0; r < 4; r++) for (let s = 0; s < 6; s++) { const x = 14 + s * 76, y = 10 + r * 83, z = r === 2 && s === 3; g.fillStyle = z ? LIME : '#d9e0d3'; rund(g, x, y, 64, 70, 12); if (z) haken(g, x + 11, y + 14, 0.43, NACHT); } }), 1.86, 1.34, 0, 1.13, 0.066, 0, 0.12);
 
+  await luft();
   // ---- finish: plaza with an oversized membership card
   modell(ZIEL.x, ZIEL.z, 0, 0.6, (a) => { a(rohr(1.62, 0.1, 64), M.hell, 0, 0.05, 0); a(rohr(1.42, 0.05, 64), M.dunkel, 0, 0.1, 0); a(new TorusGeometry(1.52, 0.035, 10, 72), M.lime, 0, 0.115, 0, Math.PI / 2); });
   const karte = modell(ZIEL.x + dR.x * 0.6 + 0.35, hinten + 0.42, -0.06, 1.25, (a) => { a(kasten(3.05, 1.95, 0.1, 0.05), M.lime, 0, 1.45, 0); for (const x of [-0.9, 0.9]) a(kasten(0.08, 0.5, 0.08, 0.01), M.metall, x, 0.25, 0); });
   bild(karte, tafel(3, 1.9, (g, b, h) => { g.fillStyle = NACHT; g.font = '700 118px "Space Grotesk",sans-serif'; g.letterSpacing = '-4px'; g.fillText(document.documentElement.lang === 'en' ? 'Member' : 'Mitglied', 46, 142); haken(g, b - 186, 46, 1.35, NACHT); }), 3, 1.9, 0, 1.45, 0.056, 0, 0.1);
 
+  await luft();
   // ---- people: calm game pieces instead of fake photos
   const profil = [[0, 0], [0.15, 0], [0.19, 0.03], [0.2, 0.1], [0.165, 0.34], [0.185, 0.6], [0.19, 0.7], [0.15, 0.8], [0.07, 0.86], [0, 0.87]].map(([r, y]) => new Vector2(r, y));
   const koerper = new LatheGeometry(profil, 26).toNonIndexed(), kopf = new SphereGeometry(0.145, 22, 18).toNonIndexed(); kopf.translate(0, 1.03, 0);
@@ -284,6 +300,7 @@ export async function starten({ canvas, anker, reise, marken, onBereit }) {
     team.forEach((f, i) => { f.g.rotation.y = [1.9, -1.2, 0.9][i] + Math.sin(zeit * 0.6 + i) * 0.25; });
   }
 
+  await luft();
   // ---- camera: hero view plus one view per station (azimuth, elevation, distance in degrees/units)
   const SICHT = [
     { z: [0.15, 0.2, -0.75], a: 27, e: 35, d: 0 },

@@ -35,6 +35,11 @@ fragen.forEach((d) => d.addEventListener('toggle', () => { if (d.open && modell)
 async function laden() {
   if (!wurzel.classList.contains('hat3d')) return;
   try {
+    // Software rendering would only stutter, so those devices keep the still image.
+    const g = document.createElement('canvas').getContext('webgl2'), i = g?.getExtension('WEBGL_debug_renderer_info');
+    if (!g || /swiftshader|llvmpipe|software|basic render/i.test(i ? String(g.getParameter(i.UNMASKED_RENDERER_WEBGL)) : '')) { wurzel.classList.remove('hat3d'); return; }
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    await import('./three.js'); await new Promise((r) => setTimeout(r));
     const { starten } = await import('./szene.js');
     modell = await starten({ canvas: $('#szene'), anker: $('#feld'), reise, marken: pins, onBereit: () => wurzel.classList.add('bereit') });
     messen(); rollen(); modell.frage(fragen.find((d) => d.open)?.dataset.ebene || 'neukunden');
