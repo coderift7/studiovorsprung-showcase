@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudioVorsprung · Beratung für Fitnessstudios</title>
+<meta name="description" content="Mehr Mitglieder behalten, mehr Marge pro Quadratmeter. StudioVorsprung prüft Auslastung, Preise und den Weg vom Gast zum Mitglied und ändert mit Ihrem Team, was bremst.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://studiovorsprung.de/">
+<link rel="alternate" hreflang="de" href="https://studiovorsprung.de/">
+<link rel="alternate" hreflang="en" href="https://studiovorsprung.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://studiovorsprung.de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudioVorsprung · Beratung für Fitnessstudios">
+<meta property="og:description" content="Mehr Mitglieder behalten, mehr Marge pro Quadratmeter. StudioVorsprung prüft Auslastung, Preise und den Weg vom Gast zum Mitglied und ändert mit Ihrem Team, was bremst.">
+<meta property="og:image" content="https://coderift7.github.io/studiovorsprung-showcase/assets/vorschau-1200.jpg">
+<meta name="theme-color" content="#0b1614">
+<link rel="icon" href="assets/zeichen.svg" type="image/svg+xml">
+<link rel="preload" href="assets/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/seite.css">
+<script src="assets/start.js"></script>
+</head>
+<body data-mail-betreff="15-Minuten-Audit für unser Studio" data-mail-text="Hallo Herr Höger,&#10;&#10;ich interessiere mich für das 15-Minuten-Audit.&#10;&#10;Studio und Ort: &#10;Unser größter Engpass: {engpass}&#10;So erreichen Sie mich am besten: &#10;&#10;Viele Grüße&#10;" data-satz="Das sind {m} Mitglieder mehr als heute.">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <a class="logo" href="./" aria-label="StudioVorsprung"><svg viewBox="0 0 161 100" aria-hidden="true"><text class="s" x="0" y="99" font-size="103" textLength="61" lengthAdjust="spacingAndGlyphs">S</text><path class="v" d="M65 28h18l20 49 39-77h19l-50 100h-16z"/></svg><span>StudioVorsprung</span></a>
+  <nav aria-label="Hauptnavigation"><a href="#leistung">Studio-Check</a><a href="#rechner">Rechner</a><a href="#fragen">Fragen</a></nav>
+  <div class="sprachen" role="group" aria-label="Sprache"><a href="./" lang="de" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div>
+</header>
+<main id="inhalt">
+<section class="reise">
+  <div class="buehne" aria-hidden="true"><canvas id="szene"></canvas><span class="pin" data-ebene="bindung">Bindung</span><span class="pin" data-ebene="flaeche">Fläche</span><span class="pin" data-ebene="neukunden">Anfrage</span></div>
+  <div class="ablauf">
+    <div class="held">
+      <div class="held-text">
+        <div class="variante" data-variante="a">
+          <p class="marke">Studio-Consulting DACH</p>
+          <h1>Mehr Mitglieder behalten. Mehr Marge pro Quadratmeter.</h1>
+          <p class="gross">Wir analysieren Auslastung, Preisstruktur und Verkauf. Damit aus Fläche ein planbares Studio wird.</p>
+          <p class="wahl"><a class="knopf" href="#anfrage" data-mail>Studio-Check anfragen</a><a class="leiser" href="#beispiel">Beispiel-Auswertung ansehen</a></p>
+        </div>
+        <div class="variante" data-variante="b">
+          <p class="marke">Für Inhaber und Ketten</p>
+          <h1>Der Vorsprung entsteht im System, nicht auf der Fläche.</h1>
+          <p class="gross">Strategische Beratung für Fitnessstudios: vom ersten Klick des Gastes bis zur Leistung jedes Standorts.</p>
+          <p class="wahl"><a class="knopf" href="#anfrage" data-mail>Erstgespräch sichern</a><a class="leiser" href="#leistung">Leistungen ansehen</a></p>
+        </div>
+        <p class="beweis"><strong>Los geht’s mit einem 15-Minuten-Audit: Ihre Zahlen, Ihre Engpässe.</strong> Für Einzelstudios, Boutiquen und Multi-Club-Betreiber. Ohne 50-Seiten-Folienfriedhof.</p>
+      </div>
+      <div class="fenster" role="group" aria-label="Studio-Check">
+        <div class="fenster-grund"></div>
+        <div class="fenster-kopf"><strong>Studio-Check</strong><span>Beispielstudio, 900 m²</span><em>Demo</em></div>
+        <div class="fenster-feld" id="feld" role="img" aria-label="3D-Modell eines Fitnessstudios. Ein hellgrüner Weg in Form eines Hakens führt vom Handy über Empfang und Training bis zur Mitgliedskarte."><picture class="standbild"><img src="assets/studio.webp" width="1200" height="860" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="karten">
+          <button type="button" data-ebene="bindung" aria-pressed="false"><span>Kündigungen im Monat</span><b><s><i>vorher </i>2,9 %</s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 8 8-8"/></svg><u><i>nachher </i>2,1 %</u></b></button>
+          <button type="button" data-ebene="flaeche" aria-pressed="false"><span>Umsatz je m² im Monat</span><b><s><i>vorher </i>14 €</s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l8-8 8 8"/></svg><u><i>nachher </i>17 €</u></b></button>
+          <button type="button" data-ebene="neukunden" aria-pressed="false"><span>Anfrage wird Probetraining</span><b><s><i>vorher </i>38 %</s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l8-8 8 8"/></svg><u><i>nachher </i>52 %</u></b></button>
+        </div>
+        <p class="fenster-fuss"><span class="nur3d">Tippen Sie eine Kennzahl an, das Modell zeigt Ihnen die Stelle. </span>Erfundene Beispielwerte, keine Kundendaten und keine Zusage.</p>
+      </div>
+    </div>
+    <div class="schritt frage" id="engpass"><div class="blatt">
+      <h2>Wo verlieren Sie gerade am meisten?</h2>
+      <details name="engpass" data-ebene="bindung"><summary>Mitglieder kündigen</summary><p>Die Kündigung schreibt sich selten am letzten Tag. Wir schauen, wann Mitglieder zuletzt da waren, wer es gemerkt hat und was danach passiert ist.</p><p class="zahl">Erste Zahl, die wir ansehen: Besuche in den letzten vier Wochen vor der Kündigung.</p><a class="leiser" href="#anfrage" data-mail data-engpass="Mitglieder kündigen">Das trifft uns</a></details>
+      <details name="engpass" data-ebene="neukunden" open><summary>Zu wenig neue Mitglieder</summary><p>Anfragen kommen, Verträge fehlen? Dann geht unterwegs jemand verloren. Wir laufen den Weg als Gast selbst ab, vom ersten Klick bis zur Tür.</p><p class="zahl">Erste Zahl, die wir ansehen: Wie viele Anfragen wirklich zum Probetraining erscheinen.</p><a class="leiser" href="#anfrage" data-mail data-engpass="Zu wenig neue Mitglieder">Das trifft uns</a></details>
+      <details name="engpass" data-ebene="flaeche"><summary>Fläche und Personal kosten zu viel</summary><p>Abends steht alles Schlange, mittags leuchtet das Licht für drei Leute. Wir legen Auslastung und Kosten übereinander und zeigen, welche Ecke Geld verdient.</p><p class="zahl">Erste Zahl, die wir ansehen: Umsatz je Quadratmeter und Stunde.</p><a class="leiser" href="#anfrage" data-mail data-engpass="Fläche und Personal kosten zu viel">Das trifft uns</a></details>
+    </div></div>
+    <div class="schritt"><div class="blatt"><h2>Aus Gästen werden Mitglieder.</h2><p class="gross">Den Weg dahin gehen wir in Ihrem Studio selbst. Als Gast, der zum ersten Mal kommt.</p><p class="zahl nur3d">Die grauen Figuren sind Gäste, die unterwegs aussteigen. Genau die suchen wir.</p></div></div>
+    <div class="schritt"><div class="blatt"><p class="ort">Die Anfrage</p><h3>Der Besuch beginnt auf dem Handy.</h3><p>Findet der Gast den passenden Kurs? Bekommt er eine Antwort, solange er noch Lust hat?</p><p class="zahl">Wir prüfen Suche, Buchung und Anfahrt.</p></div></div>
+    <div class="schritt"><div class="blatt"><p class="ort">Der Empfang</p><h3>Ab der Tür läuft die Uhr.</h3><p>Wer begrüßt ihn? Wie lange steht er da und weiß nicht, wohin?</p><p class="zahl">Wir prüfen Begrüßung, Wartezeit und Orientierung.</p></div></div>
+    <div class="schritt"><div class="blatt"><p class="ort">Das Training</p><h3>Das erste Gerät bleibt im Kopf.</h3><p>Erklärt es jemand? Passt das Training zu dem, was der Gast erreichen will?</p><p class="zahl">Wir prüfen Einweisung, Betreuung und Auslastung.</p></div></div>
+    <div class="schritt"><div class="blatt"><p class="ort">Der Abschied</p><h3>„Meld dich einfach“ ist kein Termin.</h3><p>Fragt jemand, wie es war? Steht das nächste Training im Kalender, bevor der Gast geht?</p><p class="zahl">Wir prüfen Gespräch, Angebot und Folgetermin.</p></div></div>
+    <div class="schritt"><div class="blatt"><p class="ort">Das Mitglied</p><h3>Er kommt wieder. Und bleibt.</h3><p>Aus dem Probetraining wird ein fester Platz in der Woche. Diesen Weg räumen wir mit Ihrem Team frei.</p><p class="zahl">Wir messen es mit Ihren eigenen Zahlen, vorher und nachher.</p></div></div>
+  </div>
+</section>
+
+<section class="hell" id="leistung"><div class="mitte">
+  <h2>Drei Verbesserungen, die Ihr Team am Montag anfangen kann.</h2>
+  <ol class="stufen">
+    <li><b>15 Minuten</b><div><h3>Audit</h3><p>Wir sprechen über Ihre Zahlen und Ihren größten Engpass. Danach wissen Sie, ob sich ein Studio-Check für Sie lohnt.</p></div></li>
+    <li><b>1 bis 2 Wochen</b><div><h3>Studio-Check</h3><p>Ein Testgast geht Ihren Weg vom ersten Klick bis zum Abschied. Dazu prüfen wir Auslastung, Preise und Verkauf.</p></div></li>
+    <li><b>1 Seite</b><div><h3>Auswertung</h3><p>Drei Beobachtungen, was sie Sie kosten und was Sie zuerst ändern. Mit Namen, Frist und Messgröße.</p></div></li>
+    <li><b>30 Tage</b><div><h3>Begleitung</h3><p>Ihr Team übt den neuen Ablauf ein. Dann kommt der Testgast wieder, und Sie sehen den Unterschied.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="hell beispiel" id="beispiel"><div class="mitte zwei">
+  <div><h2>So liest sich eine Auswertung.</h2><p class="gross">Kein Bericht für die Schublade. Eine Seite, die an der Pinnwand im Teamraum hängen kann.</p></div>
+  <div class="stapel" id="stapel"><article class="papier">
+    <p class="papier-kopf"><span>Beobachtung 1 von 3</span><em>Erfundenes Beispiel</em></p>
+    <h3>Der Kurs ist da, aber niemand erkennt ihn.</h3>
+    <dl><div><dt>Was passiert ist</dt><dd>Eine Interessentin sucht einen Hantelkurs für Einsteiger. Im Kursplan steht nur „Hot Iron“.</dd></div><div><dt>Was es kostet</dt><dd>Sie weiß nicht, dass das ihr Kurs ist. Wer nicht nachfragt, ist weg.</dd></div><div class="tun"><dt>Was sich ändert</dt><dd>Im Plan steht „Langhanteltraining für Einsteiger“ mit dem nächsten freien Termin.</dd></div><div><dt>Woran Sie es merken</dt><dd>Nach vier Wochen: Wie viele Erstbesucher sind nach der Anfrage im Kurs erschienen?</dd></div></dl>
+    <p class="papier-fuss"><span>Zuständig: Kursleitung</span><span>Frist: 7 Tage</span></p>
+  </article></div>
+</div></section>
+
+<section class="dunkel rechner" id="rechner"><div class="mitte zwei">
+  <div><h2>Was bringt ein Gast, der bleibt?</h2><p class="gross">Stellen Sie Ihre Zahlen ein. Gerechnet wird nur hier in Ihrem Browser.</p>
+    <form id="rechnung">
+      <label for="r1">Gäste im Monat, die nach dem Probetraining nicht wiederkommen<output id="o1" for="r1">18</output></label><input type="range" id="r1" min="1" max="80" value="18">
+      <label for="r2">Davon bleiben künftig<output id="o2" for="r2">3</output></label><input type="range" id="r2" min="1" max="10" value="3">
+      <label for="r3">Monatsbeitrag<output id="o3" for="r3">55 €</output></label><input type="range" id="r3" min="20" max="150" step="5" value="55">
+    </form>
+  </div>
+  <div class="ergebnis"><p class="summe" aria-live="polite"><b id="summe">1.980 €</b><span>mehr Beitrag im Monat, nach einem Jahr</span></p><p class="gross" id="satz">Das sind 36 Mitglieder mehr als heute.</p>
+    <svg class="leute" id="leute" viewBox="0 0 400 200" aria-hidden="true"></svg>
+    <p class="klein">Reine Rechnung mit Ihren Zahlen, ohne Kündigungen und Kosten. Keine Zusage.</p><p>Sie kennen Ihre Zahl nicht? Genau damit fangen wir an.</p><a class="knopf" href="#anfrage" data-mail>Audit anfragen</a></div>
+</div></section>
+
+<section class="hell" id="regeln"><div class="mitte">
+  <h2>Ehrlich testen braucht klare Regeln.</h2>
+  <ul class="regeln"><li><h3>Nur mit Ihrem Auftrag</h3><p>Was, wann und wie wir testen, halten wir vorher schriftlich fest.</p></li><li><h3>Keine heimlichen Aufnahmen</h3><p>Wir notieren Abläufe. Kamera und Mikrofon bleiben aus.</p></li><li><h3>Keine Rangliste Ihrer Leute</h3><p>Wir bewerten den Ablauf, nicht einzelne Personen.</p></li><li><h3>Es bleibt bei Ihnen</h3><p>Ergebnisse gehen nur an Sie. Auch in unserem Studioverzeichnis Gymatlas bringt ein Auftrag weder Vorteile noch Bewertungen.</p></li></ul>
+  <div class="person"><img src="assets/michael-hoeger.webp" width="597" height="760" alt="Michael Höger lächelt in die Kamera" loading="lazy" decoding="async"><div><h2>Sie sprechen direkt mit mir.</h2><p class="gross">Ich trainiere selbst im Studio und entwickle mit Kinevato, Trainerfinden und Gymatlas digitale Angebote rund ums Training. Ich kenne beide Seiten: den Gast, der zum ersten Mal vor der Tür steht, und die Technik dahinter.</p><p><strong>Michael Höger</strong><br>Gründer von StudioVorsprung, Limburg an der Lahn</p></div></div>
+</div></section>
+
+<section class="hell fragen" id="fragen"><div class="mitte zwei">
+  <h2>Was Betreiber zuerst fragen</h2>
+  <div><details><summary>Was kostet das?</summary><p>Das Audit am Anfang kostet nichts. Der Preis für den Studio-Check hängt von Standort und Umfang ab. Sie bekommen ihn schriftlich, bevor etwas beginnt.</p></details><details><summary>Versprechen Sie mir mehr Mitglieder?</summary><p>Nein. Wir zeigen, wo Sie Gäste, Mitglieder und Geld verlieren, und helfen Ihrem Team, es zu ändern. Ob es wirkt, messen wir mit Ihren Zahlen vorher und nachher.</p></details><details><summary>Erfährt mein Team vom Testbesuch?</summary><p>Das legen wir gemeinsam fest. Unser Rat: Kündigen Sie an, dass in den nächsten Wochen ein Testgast kommt, aber nicht, an welchem Tag. So bleibt es fair und trotzdem echt.</p></details><details><summary>Für wen lohnt es sich nicht?</summary><p>Wenn Ihnen vor allem Anfragen fehlen, brauchen Sie zuerst Werbung und keinen Studio-Check. Das sagen wir Ihnen schon im Audit.</p></details><details><summary>Wann sehe ich etwas?</summary><p>Die Auswertung liegt nach etwa zwei Wochen auf dem Tisch, der zweite Besuch folgt nach 30 Tagen. Verglichen wird nach 90 Tagen, damit Ferien und Aktionen das Bild nicht verfälschen.</p></details></div>
+</div></section>
+
+<section class="dunkel schluss" id="anfrage"><svg class="riese" viewBox="0 0 96 100" aria-hidden="true"><path d="M0 28h18l20 49L77 0h19L46 100H30z"/></svg><div class="mitte">
+  <h2>Wann waren Sie zuletzt Gast im eigenen Studio?</h2><p class="gross">15 Minuten, Ihre Zahlen, Ihr größter Engpass. Danach entscheiden Sie in Ruhe.</p>
+  <p class="wahl"><a class="knopf" id="mailknopf" href="mailto:michael@hoeger.dev?subject=15-Minuten-Audit%20f%C3%BCr%20unser%20Studio&amp;body=Hallo%20Herr%20H%C3%B6ger%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%2015-Minuten-Audit.%0A%0AStudio%20und%20Ort%3A%20%0AUnser%20gr%C3%B6%C3%9Fter%20Engpass%3A%20%0ASo%20erreichen%20Sie%20mich%20am%20besten%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">15-Minuten-Audit anfragen</a></p><p>Oder direkt an <a href="mailto:michael@hoeger.dev?subject=15-Minuten-Audit%20f%C3%BCr%20unser%20Studio&amp;body=Hallo%20Herr%20H%C3%B6ger%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%2015-Minuten-Audit.%0A%0AStudio%20und%20Ort%3A%20%0AUnser%20gr%C3%B6%C3%9Fter%20Engpass%3A%20%0ASo%20erreichen%20Sie%20mich%20am%20besten%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">michael@hoeger.dev</a></p>
+</div></section>
+</main>
+<footer><div class="mitte"><span>StudioVorsprung · Beratung für Fitnessstudios</span><nav aria-label="Impressum"><a href="https://hoeger.dev/impressum/">Impressum</a><a href="https://hoeger.dev/datenschutz/">Datenschutz</a><a href="https://www.youtube.com/@studiovorsprung">YouTube</a><a href="https://www.facebook.com/profile.php?id=61597955341504">Facebook</a></nav></div></footer>
+<aside class="vorschau" aria-label="Vorschau, noch nicht online"><span>Vorschau, noch nicht online</span><div role="group" aria-label="Überschrift vergleichen"><button type="button" data-zeige="a" aria-pressed="true">Text A</button><button type="button" data-zeige="b" aria-pressed="false">Text B</button></div></aside>
+<script type="module" src="assets/seite.js"></script>
+</body>
+</html>
