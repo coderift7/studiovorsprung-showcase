@@ -80,7 +80,4 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matc
 }
 
 // ---- preview only: compare the two headline versions
-const wahl = $$('[data-zeige]');
-function variante(v) { wurzel.dataset.text = v; wahl.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.zeige === v))); requestAnimationFrame(() => { messen(); modell?.neuMessen(); rollen(); }); }
-if (wahl.length) { wahl.forEach((k) => k.addEventListener('click', () => { variante(k.dataset.zeige); scrollTo({ top: 0 }); })); variante(new URLSearchParams(location.search).get('text') === 'b' ? 'b' : 'a'); }
 mailSetzen();

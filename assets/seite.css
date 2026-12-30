@@ -63,8 +63,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 .held-text { position: relative; z-index: 2; }
 .variante { display: grid; gap: 24px; }
 .variante .wahl { margin-top: 8px; }
-.variante[data-variante="b"], [data-text="b"] .variante[data-variante="a"] { display: none; }
-[data-text="b"] .variante[data-variante="b"] { display: grid; }
+.leitsatz { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; max-width: 22em; text-wrap: balance; }
 .marke { font-weight: 500; color: var(--leise); }
 .held .gross { color: var(--leise); max-width: 34em; }
 .beweis { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--linie); color: var(--leise); max-width: 36em; }
